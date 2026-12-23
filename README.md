@@ -52,6 +52,7 @@ It contains step-by-step firmware modules, Bluetooth demonstrations, display exp
 - [Key Technical Lessons](#key-technical-lessons)
 - [Creating a New Module](#creating-a-new-module)
 - [SCARA and Dosa Motion Files](#scara-and-dosa-motion-files)
+- [MATLAB Planar Arm Lab](#matlab-planar-arm-lab)
 - [Repository Maintenance](#repository-maintenance)
 
 </details>
@@ -845,6 +846,24 @@ The PDFs and source files are useful for:
 - CNC Shield wiring
 - SCARA inverse kinematics
 - motor and output-shaft calibration
+
+---
+
+## MATLAB Planar Arm Lab
+
+[`matlab/PlanarArmIK/`](./matlab/PlanarArmIK/) contains an interactive MATLAB simulator for the planar two-joint SCARA dosa mechanism. The app visualizes the spreading cycle, lets you explore reachable target points with either inverse-kinematics branch, and shows the workspace envelope. It uses a 228 mm shoulder link, 144 mm forearm, and 50.4 mm perpendicular nozzle offset.
+
+To run it, open MATLAB, change the current folder to `matlab/PlanarArmIK`, and run:
+
+```matlab
+planarArmLab
+```
+
+Keep the `+planar` package beside `planarArmLab.m`; it provides the geometry, forward/inverse kinematics, settings, and cycle logic. The lab was tested with base MATLAB R2024b. It is a kinematics visualization and is not connected to the MAX32690 firmware or physical motors.
+
+![Planar Arm Lab MATLAB interface](./media/planar-arm-ik/planar-arm-ik-screenshot.png)
+
+[Watch the Planar Arm Lab demo](./media/planar-arm-ik/planar-arm-ik-demo.mp4)
 
 ---
 
